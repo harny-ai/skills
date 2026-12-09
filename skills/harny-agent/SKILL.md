@@ -33,10 +33,17 @@ async def main():
             config=AgentConfig(instructions="You help one person with their calendar."),
             store=FileSessionStore("./data/sessions"),
         )
-        result = await agent.run(user="demo-user", message="Put the dentist on Thursday at 3pm")
+        result = await agent.run(user="demo-user", message="Put the dentist on Thursday at 3pm Pacific time")
         print(result.answer, [p.public() for p in result.pending_confirmations])
 
 asyncio.run(main())
+```
+
+With no calendar connected yet, it prints (run with Claude Haiku):
+
+```text
+I couldn't add the dentist appointment. … Reconnecting the calendar in the app, with access to create and edit events, may fix it. …
+[]
 ```
 
 **TypeScript / Node** (server code only; package `@harny/sdk`):
@@ -51,7 +58,7 @@ const agent = await Agent.create({
     config: { instructions: "You help one person with their calendar." },
     store: new FileSessionStore("./data/sessions"),
 });
-const result = await agent.run({ user: "demo-user", message: "Put the dentist on Thursday at 3pm" });
+const result = await agent.run({ user: "demo-user", message: "Put the dentist on Thursday at 3pm Pacific time" });
 console.log(result.answer, result.pendingConfirmations.map((p) => p.public()));
 ```
 

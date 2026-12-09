@@ -21,6 +21,8 @@ Use Harny's long mode when an agent must finish a whole job bigger than one chat
 **Python** (3.10 or newer):
 
 ```python
+from pathlib import Path
+
 from harny import HarnyClient
 from harny.agent import Agent, AgentConfig, FileSessionStore
 from harny.agent.long_task import LongTaskConfig
@@ -31,11 +33,17 @@ async with HarnyClient() as harny:
         preset="cost_first",
         config=AgentConfig(
             instructions="You work through a folder of tenant emails for the office manager.",
-            long_task=LongTaskConfig(workspace="./jobs/renewals"),
+            long_task=LongTaskConfig(workspace=str(Path("jobs/renewals").resolve())),
         ),
         store=FileSessionStore("./data/sessions"),
     )
     result = await agent.run_task(user="demo-user", message="List the tenants whose lease ends within 45 days.")
+```
+
+`result.answer` (run with Claude Haiku on three sample emails):
+
+```text
+Two tenants have leases ending within 45 days of today (December 9, 2026). …
 ```
 
 **TypeScript / Node:** the TypeScript SDK has no long mode. Run the job from Python, or use the plain agent loop for one turn (skill harny-agent).
