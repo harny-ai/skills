@@ -1,6 +1,6 @@
 # Harny skills
 
-Harny gives the agent inside your app, for each user: a memory of that user that stays accurate as facts change, their connected accounts (mail, calendar, files, notes, chat), actions on those accounts inside permissions you set, and a record of every action. One API key, your own model.
+Harny gives every customer of your app their own AI agent, one that knows that customer and acts for them. These skills teach your AI coding agent to build each part, including memory that stays accurate as facts change.
 
 Six skills, one per job:
 

@@ -24,7 +24,8 @@ Use Harny when an AI assistant or agent needs an audit log or action history: wh
 from harny import HarnyClient
 
 async with HarnyClient() as harny:
-    page = await harny.list_actions(user_id="user-123", limit=20)   # newest first; also status, target, target_contains, since, until, cursor
+    page = await harny.list_actions(user_id=person.id, limit=20)   # person.id: the id provision_user returned (a UUID). Newest first; also status, target, target_contains, since, until, cursor
+    # → after one refused calendar.create_event, page.actions[0]: target "calendar.create_event", status "failed", outcome_summary["outcome"] "refused"
     # let the agent read it: put the definition in your own model's tool list
     tools = [harny.tools.action_history.definition("anthropic")]    # or "openai"
     # when the model calls the tool (the user comes from your session, never from the model):

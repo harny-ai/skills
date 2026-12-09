@@ -40,6 +40,7 @@ with SyncHarnyClient() as harny:
         raise RuntimeError("Memory ingestion did not complete")
     page = harny.recall("What is the Acme pilot budget?", level="medium", user="demo-user")
     print([record.content for record in page.results])
+    # → ['Budget for the Acme pilot moved to 40k.']
 ```
 
 **TypeScript / Next.js** (server routes only; package `@harny/sdk`):
@@ -54,6 +55,7 @@ const status = await harny.waitForIngestion(receipt.ingestionId, { user: "demo-u
 if (status.status !== "completed") throw new Error("Memory ingestion did not complete");
 const page = await harny.recall("How should we update Nadia?", { user: "demo-user", level: "medium" });
 console.log(page.results.map(record => record.content));
+// → [ 'Nadia prefers async updates.' ]
 ```
 
 **What agents get wrong with Harny** (the SDK raises these corrections itself; this is the right call):

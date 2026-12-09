@@ -30,6 +30,7 @@ async with HarnyClient() as harny:
                               {"title": "Call with Sam", "start": "2026-11-12T15:00:00-08:00", "duration_minutes": 30},
                               user="user-123")
     # outcome.outcome: completed, awaiting_end_user, refused, declined, expired, failed or processing
+    # → for a person who has not connected a calendar: outcome.outcome == "refused", outcome.refusal.code == "write_scope_missing"; outcome.record_id names the attempt
     undone = await harny.undo(outcome.record_id, user="user-123")   # undo needs the action record id
 ```
 
